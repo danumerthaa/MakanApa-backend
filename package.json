@@ -5,9 +5,8 @@
   "author": "",
   "private": true,
   "license": "UNLICENSED",
-  "type": "module",
   "scripts": {
-    "build": "prisma generate && nest build && npx esbuild dist/vercel.js --bundle --platform=node --format=esm --packages=external --outfile=api/index.mjs",
+    "build": "prisma generate && nest build && npx esbuild dist/vercel.js --bundle --platform=node --format=cjs --outfile=api/index.js --banner:js=\"const __import_meta_url=require('url').pathToFileURL(__filename).href;\" --define:import.meta.url=__import_meta_url --external:@prisma/client --external:.prisma/client --external:@nestjs/microservices --external:@nestjs/microservices/microservices-module --external:@nestjs/websockets --external:@nestjs/websockets/socket-module --external:cache-manager --external:class-transformer/storage --external:bcrypt",
     "deploy": "nest deploy",
     "format": "prettier --write \"src*.ts\" \"test*.ts\"",
     "start": "nest start",
