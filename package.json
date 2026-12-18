@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "build": "prisma generate && nest build && npx esbuild dist/vercel.js --bundle --platform=node --format=esm --packages=external --outfile=api/index.js",
+    "build": "prisma generate && nest build && npx esbuild dist/vercel.js --bundle --platform=node --format=esm --packages=external --outfile=api/index.mjs",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",

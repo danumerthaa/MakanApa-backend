@@ -860,7 +860,8 @@ var cachedApp;
 async function handler(req, res) {
   if (!cachedApp) {
     const app = await NestFactory.create(AppModule);
-    app.use(helmet());
+    const helmetFn = helmet.default ?? helmet;
+    app.use(helmetFn());
     app.enableCors({
       origin: process.env.FRONTEND_URL || "http://localhost:5173",
       methods: "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
